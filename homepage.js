@@ -6,7 +6,7 @@
  function render(){
   const q=input.value.trim().toLocaleLowerCase();let n=0;
   for(const card of cards){
-   const filter=current==="all"||(current==="open-beta"?card.dataset.ios==="open":current==="review-pending"?card.dataset.ios==="pending":card.dataset.genre===current);
+   const filter=current==="all"||(current==="open-beta"?card.dataset.ios==="open":current==="review-pending"?card.dataset.ios==="pending":current==="android-approved"?card.dataset.android==="approved":card.dataset.genre===current);
    const query=!q||card.dataset.search.toLocaleLowerCase().includes(q);
    card.hidden=!(filter&&query);if(!card.hidden)n++;
   }
