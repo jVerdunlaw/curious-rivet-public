@@ -1,0 +1,34 @@
+(()=>{"use strict";
+  const approved=Object.freeze({"DkONPBBFUd4":"The Rookminster Files official YouTube Short"});
+  for(const panel of document.querySelectorAll("[data-youtube-preview]")){
+    const id=panel.dataset.videoId;
+    if(!Object.prototype.hasOwnProperty.call(approved,id))continue;
+    const load=panel.querySelector("[data-youtube-load]"),close=panel.querySelector("[data-youtube-close]"),target=panel.querySelector("[data-youtube-target]"),local=panel.querySelector("[data-youtube-local]"),link=panel.querySelector("[data-youtube-link]"),status=panel.querySelector("[data-youtube-status]");
+    if(!load||!close||!target||!local||!link||!status)continue;
+    let frame=null;
+    const closePlayer=(focus=false)=>{
+      if(!frame)return;
+      frame.remove();frame=null;target.hidden=true;local.hidden=false;close.hidden=true;load.hidden=false;
+      status.textContent="YouTube player closed. Local preview is available.";
+      if(focus)load.focus();
+    };
+    if(navigator.globalPrivacyControl===true){status.textContent="Your browser privacy signal is enabled. The local preview is available; opening YouTube directly is your choice.";continue;}
+    load.hidden=false;
+    load.addEventListener("click",()=>{
+      if(frame)return;
+      if(navigator.globalPrivacyControl===true){load.hidden=true;status.textContent="Your browser privacy signal is enabled. The local preview remains available.";return;}
+      for(const video of local.querySelectorAll("video"))video.pause();
+      local.hidden=true;load.hidden=true;close.hidden=false;target.hidden=false;
+      frame=document.createElement("iframe");
+      frame.title=approved[id];frame.referrerPolicy="strict-origin-when-cross-origin";
+      frame.setAttribute("allow","encrypted-media; picture-in-picture; fullscreen");
+      frame.setAttribute("allowfullscreen","");
+      frame.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=0&playsinline=1&controls=1";
+      target.append(frame);
+      status.textContent="YouTube player loaded. Press its Play button to watch, or close it to use the local preview.";
+      close.focus();
+    });
+    close.addEventListener("click",()=>closePlayer(true));
+    link.addEventListener("click",()=>closePlayer(false));
+  }
+})();
