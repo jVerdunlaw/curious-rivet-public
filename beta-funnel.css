@@ -1,0 +1,26 @@
+/* Scoped playtest funnel. Static links; no scripts, tracking, form changes or provider loads. */
+.quick-beta{border:1px solid #476270;border-radius:14px;background:#10283b;padding:14px;margin:16px 0 20px;color:var(--cream,#fff1db);scroll-margin-top:20px}
+.quick-beta h2,.game-beta-entry h2{font-size:clamp(22px,4.5vw,28px);line-height:1.15;letter-spacing:-.02em;margin:0 0 7px;color:#fff1db}
+.quick-beta-note,.beta-form-note{color:#c2d5dc;font-size:13px;line-height:1.4;margin:0 0 10px}
+.quick-beta-row{margin:8px 0 0;min-width:0}
+.quick-beta-row h3{font-size:14px;line-height:1.3;margin:0 0 5px;color:#fff1db;font-weight:800}
+.quick-beta-options{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.quick-beta-link{display:flex;flex-direction:column;justify-content:center;gap:2px;border:1px solid #456776;border-radius:9px;min-height:60px;padding:8px 9px;background:#173848;text-decoration:none!important;line-height:1.16;color:#fff1db;box-sizing:border-box;text-align:left}
+.quick-beta-link strong{font-size:13px;color:#fff1db}
+.quick-beta-link>span{font-size:14px;font-weight:800;color:#f8ce80}
+.quick-beta-link small{font-size:11px;color:#c2d5dc}
+.quick-beta-link.quick-request{background:#1d423e;border-color:#71b69b}
+.quick-beta-link.quick-interest{background:#173848;border-color:#567584}
+.quick-beta-link:focus-visible,.quick-beta-link:hover{outline:2px solid #f8ce80;outline-offset:2px}
+.game-beta-entry{margin-top:13px}
+.game-beta-entry .available-note{font-size:13px;color:#c2d5dc;margin:0 0 8px;line-height:1.42}
+.game-beta-entry .platform-beta-list{margin:0 0 8px}
+.game-beta-entry .platform-beta-list li{margin:0;align-items:stretch}.game-beta-entry .platform-beta-link{min-height:88px}
+.game-beta-entry .beta-form-note{margin:0 0 7px}
+@media(max-width:520px){.game-beta-entry .platform-beta-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.game-beta-entry .platform-beta-link{padding:9px 8px;min-height:96px;gap:3px}.game-beta-entry .platform-beta-link b{font-size:13px}.game-beta-entry .platform-beta-action{font-size:13px}.game-beta-entry .platform-beta-status{font-size:11px}.quick-beta{padding:10px;margin:12px 0 16px}.quick-beta-link{min-height:58px;padding:7px}.quick-beta-link strong{font-size:12px}.quick-beta-link>span{font-size:13px}}
+@media(max-width:340px){.quick-beta h2,.game-beta-entry h2{font-size:21px}.quick-beta-note,.beta-form-note{font-size:12px}.quick-beta-link{padding:6px}.quick-beta-link small{font-size:10px}}
+
+.quick-beta-other{display:flex;min-height:44px;align-items:center;color:#f8ce80;font-size:13px;line-height:1.3;font-weight:700;margin-top:4px;text-decoration:underline;text-underline-offset:3px}
+.quick-beta-other:focus-visible{outline:2px solid #f8ce80;outline-offset:2px}
+@media(max-width:340px){.studio-home .hero-editorial-copy h1{font-size:45px;margin:9px 0 12px}.studio-home .hero-lead{font-size:15px;line-height:1.35;margin-bottom:12px}.studio-home .home-actions .home-button{flex-basis:0;min-height:44px;padding:8px 9px;font-size:.8rem}.studio-home .home-new{padding-top:15px}}
+@media(max-width:340px){.studio-home .home-new{padding-top:6px}.studio-home .home-editorial-hero{padding-top:6px}.studio-home .hero-editorial-copy h1{font-size:42px;margin:7px 0 10px}.quick-beta{margin-top:8px;padding:8px}.quick-beta-note{line-height:1.3}}
