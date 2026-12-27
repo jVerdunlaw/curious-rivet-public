@@ -1,5 +1,5 @@
 (()=>{"use strict";
-  const approved=Object.freeze({"DkONPBBFUd4":"The Rookminster Files official YouTube Short"});
+  const approved=Object.freeze({"DkONPBBFUd4":"The Rookminster Files official YouTube Short","WnJdwQrCiOM":"Sunward Nine official YouTube Short"});
   for(const panel of document.querySelectorAll("[data-youtube-preview]")){
     const id=panel.dataset.videoId;
     if(!Object.prototype.hasOwnProperty.call(approved,id))continue;
